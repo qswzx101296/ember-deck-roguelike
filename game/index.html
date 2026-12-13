@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>余烬牌局 Ember Deck — Roguelike Deckbuilder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1280" height="720"></canvas>
+  <div id="vignette"></div>
+
+  <!-- top bar -->
+  <header id="topbar">
+    <div class="brand"><span class="brand-flame">🔥</span> 余烬牌局 <small>EMBER DECK</small></div>
+    <div class="top-stat" id="stat-hp">❤ 72/72</div>
+    <div class="top-stat" id="stat-gold">🪙 99</div>
+    <div class="top-stat" id="stat-floor">🗺 第 1 层</div>
+    <div class="top-stat" id="stat-deck">🂠 牌组 10</div>
+    <div id="relics" title="遗物"></div>
+    <div id="potions" title="药水（战斗中点击使用）"></div>
+    <button id="btn-map" class="top-btn" title="查看地图 (M)">地图</button>
+    <button id="btn-sound" class="top-btn" title="声音开关">🔊</button>
+    <button id="btn-help" class="top-btn" title="玩法">?</button>
+  </header>
+
+  <!-- main screen area -->
+  <main id="screen"></main>
+
+  <!-- battle hand area -->
+  <section id="handzone" class="hidden">
+    <div id="energy-orb" title="能量">
+      <div id="energy-num">3/3</div>
+      <div class="energy-label">能量</div>
+    </div>
+    <div id="pile-draw" class="pile" title="抽牌堆">
+      <div class="pile-art">🂠</div><div class="pile-count" id="draw-count">5</div><div class="pile-name">抽牌堆</div>
+    </div>
+    <div id="hand"></div>
+    <div id="pile-discard" class="pile" title="弃牌堆">
+      <div class="pile-art dim">🂡</div><div class="pile-count" id="discard-count">0</div><div class="pile-name">弃牌堆</div>
+    </div>
+    <div id="pile-exhaust" class="pile small" title="消耗堆">
+      <div class="pile-art dim">✦</div><div class="pile-count" id="exhaust-count">0</div><div class="pile-name">消耗</div>
+    </div>
+    <button id="btn-endturn">结束回合<br><small>END TURN · E</small></button>
+  </section>
+
+  <div id="banner" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+  <div id="tooltip" class="hidden"></div>
+  <div id="fx"></div>
+</div>
+
+<script src="cards.js"></script>
+<script src="audio.js"></script>
+<script src="map.js"></script>
+<script src="battle.js"></script>
+<script src="render.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
